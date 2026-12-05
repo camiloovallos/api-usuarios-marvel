@@ -1,15 +1,10 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule} from './app.module';
+import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-  });
-
-  // Habilita CORS para permitir que tu frontend en Expo (localhost:8081) se conecte sin problemas
+  const app = await NestFactory.create(AppModule);
   app.enableCors();
-
-  // Escucha en el puerto 3000 (o el puerto que utilices para tu API)
-  await app.listen(3000);
+  await app.listen(process.env.PORT || 3000);
 }
 
-bootstrap().catch((err) => console.error(err));
+bootstrap();

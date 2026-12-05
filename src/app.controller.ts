@@ -10,4 +10,8 @@ export class AppController {
     return this.appService.getHello();
   }
 
+  @Get('health')
+  getHealth() {
+    return { status: 'ok', service: 'api-usuarios-marvel', timestamp: new Date().toISOString() };
+  }
 }
